@@ -3,17 +3,8 @@ import Layout from "@/components/Layout";
 import blogImg from "@/assets/seasonal-produce.jpg";
 import { BlogPostCard, getBlogPosts } from "@/integrations/sanity/content";
 
-const fallbackPosts: BlogPostCard[] = [
-  { title: "The Lost Art of Potting", category: "Historical", excerpt: "How our grandmothers preserved the harvest — and why we should too.", date: "March 2026", image: blogImg },
-  { title: "Moroccan Tagine with Devon Lamb", category: "World Food", excerpt: "North African spices meet West Country meat in this slow-cooked wonder.", date: "February 2026", image: blogImg },
-  { title: "Purple Sprouting Broccoli: A Spring Guide", category: "Seasonal Veg", excerpt: "The unsung hero of the early spring garden, and five ways to cook it.", date: "February 2026", image: blogImg },
-  { title: "Cornish Saffron Buns", category: "Historical", excerpt: "Tracing the ancient spice route that brought saffron to Cornwall's bakers.", date: "January 2026", image: blogImg },
-  { title: "Japanese Pickles from British Veg", category: "World Food", excerpt: "Quick tsukemono techniques using turnips, radishes, and cucumbers from the plot.", date: "January 2026", image: blogImg },
-  { title: "Celeriac: The Ugly Duckling", category: "Seasonal Veg", excerpt: "Roasted, mashed, or raw — this knobbly root deserves a place on every winter table.", date: "December 2025", image: blogImg },
-];
-
 const Blog = () => {
-  const [posts, setPosts] = useState<BlogPostCard[]>(fallbackPosts);
+  const [posts, setPosts] = useState<BlogPostCard[]>([]);
   const [active, setActive] = useState("All");
 
   useEffect(() => {
@@ -22,7 +13,7 @@ const Blog = () => {
     const load = async () => {
       const rows = await getBlogPosts();
 
-      if (mounted && rows.length > 0) {
+      if (mounted) {
         setPosts(
           rows.map((row) => ({
             ...row,

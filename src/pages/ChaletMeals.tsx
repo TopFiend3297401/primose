@@ -3,17 +3,8 @@ import Layout from "@/components/Layout";
 import chaletImg from "@/assets/chalet-meals.jpg";
 import { ChaletMeal, getChaletMeals } from "@/integrations/sanity/content";
 
-const fallbackMeals: ChaletMeal[] = [
-  { name: "Cornish Pasty Box", serves: "4", price: "£28", description: "Four handmade pasties with salad and chutney.", category: "Ready Meals" },
-  { name: "Fisherman's Pie", serves: "4–6", price: "£35", description: "Cod, smoked haddock, and prawns under buttery mash.", category: "Ready Meals" },
-  { name: "Slow-Cooked Lamb Shoulder", serves: "4–6", price: "£42", description: "Herb-crusted lamb with seasonal roasted vegetables.", category: "Ready Meals" },
-  { name: "Vegetable Tagine", serves: "4", price: "£26", description: "Spiced chickpea and squash tagine with herbed couscous.", category: "Ready Meals" },
-  { name: "The Classic Board", serves: "4", price: "£32", description: "Three West Country cheeses, crackers, chutney, and grapes.", category: "Cheese Boards" },
-  { name: "The Grand Board", serves: "6–8", price: "£52", description: "Five artisan cheeses, cured meats, figs, honeycomb, and sourdough.", category: "Cheese Boards" },
-];
-
 const ChaletMeals = () => {
-  const [meals, setMeals] = useState<ChaletMeal[]>(fallbackMeals);
+  const [meals, setMeals] = useState<ChaletMeal[]>([]);
 
   useEffect(() => {
     let mounted = true;
@@ -21,7 +12,7 @@ const ChaletMeals = () => {
     const load = async () => {
       const rows = await getChaletMeals();
 
-      if (mounted && rows.length > 0) {
+      if (mounted) {
         setMeals(rows);
       }
     };

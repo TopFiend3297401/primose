@@ -8,20 +8,9 @@ import {
   getSupperEvents,
 } from "@/integrations/sanity/content";
 
-const fallbackPastEvents: PastSupperEvent[] = [
-  { title: "Midsummer Feast", date: "June 2025", description: "A celebration of the longest day with elderflower, crab, and strawberry pavlova." },
-  { title: "Harvest Table", date: "October 2025", description: "Root vegetables, game, and apple tarte tatin under the autumn stars." },
-  { title: "Midwinter Gathering", date: "December 2025", description: "Warming stews, spiced wine, and a communal cheese course by candlelight." },
-];
-
-const fallbackUpcomingEvents: SupperEvent[] = [
-  { title: "Spring Awakening Supper", date: "April 12, 2026", seats: 16, price: "£55 per person", priceId: "price_1TE8juGfDrMR8HCTlfGEq4Io", menu: ["Wild garlic soup", "Pan-seared sea trout with samphire", "Lemon posset with shortbread"] },
-  { title: "May Day Celebration", date: "May 1, 2026", seats: 20, price: "£60 per person", priceId: "price_1TE8kHGfDrMR8HCTNsh0uX52", menu: ["Asparagus & goat's curd tartlet", "Lamb shoulder with heritage carrots", "Rhubarb & custard"] },
-];
-
 const SupperClubs = () => {
-  const [upcomingEvents, setUpcomingEvents] = useState<SupperEvent[]>(fallbackUpcomingEvents);
-  const [pastEvents, setPastEvents] = useState<PastSupperEvent[]>(fallbackPastEvents);
+  const [upcomingEvents, setUpcomingEvents] = useState<SupperEvent[]>([]);
+  const [pastEvents, setPastEvents] = useState<PastSupperEvent[]>([]);
   const [selectedEvent, setSelectedEvent] = useState<SupperEvent | null>(null);
 
   useEffect(() => {
@@ -34,13 +23,8 @@ const SupperClubs = () => {
         return;
       }
 
-      if (data.upcoming.length > 0) {
-        setUpcomingEvents(data.upcoming);
-      }
-
-      if (data.past.length > 0) {
-        setPastEvents(data.past);
-      }
+      setUpcomingEvents(data.upcoming);
+      setPastEvents(data.past);
     };
 
     void load();
