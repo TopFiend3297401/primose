@@ -20,10 +20,7 @@ Create `.env.local` in repo root:
 VITE_SANITY_PROJECT_ID=your_project_id
 VITE_SANITY_DATASET=production
 VITE_SANITY_API_VERSION=2026-03-23
-
-VITE_SUPABASE_URL=...
-VITE_SUPABASE_PUBLISHABLE_KEY=...
-VITE_SUPABASE_PROJECT_ID=...
+VITE_BOOKING_EMAIL=hello@primroseheathkitchen.co.uk
 ```
 
 Do not put Sanity write tokens in `VITE_` variables.

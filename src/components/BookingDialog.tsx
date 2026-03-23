@@ -10,7 +10,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
 interface BookingDialogProps {
@@ -37,21 +36,27 @@ const BookingDialog = ({ open, onOpenChange, event }: BookingDialogProps) => {
     setLoading(true);
 
     try {
-      const { data, error } = await supabase.functions.invoke("create-checkout", {
-        body: {
-          eventTitle: event.title,
-          priceId: event.priceId,
-          guestName: name,
-          guestEmail: email,
-          guestsCount: guests,
-          dietaryRequirements: dietary,
-        },
-      });
+      const bookingEmail = import.meta.env.VITE_BOOKING_EMAIL || "hello@primroseheathkitchen.co.uk";
+      const subject = encodeURIComponent(`Supper Club Booking: ${event.title}`);
+      const body = encodeURIComponent(
+        [
+          `Event: ${event.title}`,
+          `Date: ${event.date}`,
+          `Price: ${event.price}`,
+          `Guest name: ${name}`,
+          `Guest email: ${email}`,
+          `Number of guests: ${guests}`,
+          `Dietary requirements: ${dietary || "None"}`,
+        ].join("\n")
+      );
 
-      if (error) throw error;
-      if (data?.url) {
-        window.open(data.url, "_blank");
-      }
+      window.location.href = `mailto:${bookingEmail}?subject=${subject}&body=${body}`;
+
+      toast({
+        title: "Booking request ready",
+        description: "Your email app has been opened to send the booking request.",
+      });
+      onOpenChange(false);
     } catch (err: any) {
       toast({
         title: "Booking failed",
@@ -123,7 +128,7 @@ const BookingDialog = ({ open, onOpenChange, event }: BookingDialogProps) => {
             disabled={loading}
             className="w-full bg-accent text-cream hover:opacity-90"
           >
-            {loading ? "Processing…" : `Pay ${event.price} × ${guests} guest${guests > 1 ? "s" : ""}`}
+            {loading ? "Preparing email…" : `Request booking for ${event.price} × ${guests} guest${guests > 1 ? "s" : ""}`}
           </Button>
         </form>
       </DialogContent>
