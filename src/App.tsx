@@ -1,0 +1,34 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import Index from "./pages/Index";
+import SupperClubs from "./pages/SupperClubs";
+import Blog from "./pages/Blog";
+import ChaletMeals from "./pages/ChaletMeals";
+import BookingSuccess from "./pages/BookingSuccess";
+import NotFound from "./pages/NotFound";
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/supper-clubs" element={<SupperClubs />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/chalet-meals" element={<ChaletMeals />} />
+          <Route path="/booking-success" element={<BookingSuccess />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;
