@@ -1,5 +1,8 @@
 import { sanityClient, sanityImageUrl } from "@/integrations/sanity/client";
 
+const shouldLogSanityErrors =
+  import.meta.env.DEV || import.meta.env.VITE_SANITY_DEBUG === "true";
+
 export type BlogPostCard = {
   title: string;
   category: string;
@@ -75,12 +78,21 @@ const formatDate = (value?: string) => {
 
 const querySanity = async <T>(query: string): Promise<T[]> => {
   if (!sanityClient) {
+    if (shouldLogSanityErrors) {
+      console.warn("[Sanity] Client not configured. Check VITE_SANITY_* env vars.");
+    }
     return [];
   }
 
   try {
     return await sanityClient.fetch<T[]>(query);
-  } catch {
+  } catch (error) {
+    if (shouldLogSanityErrors) {
+      console.error("[Sanity] Query failed", {
+        query,
+        error,
+      });
+    }
     return [];
   }
 };
